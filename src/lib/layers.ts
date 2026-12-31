@@ -6,9 +6,10 @@ import {
   UrlTemplateImageryProvider,
 } from 'cesium'
 import { ionToken } from '../config'
+import { ParcelBoundaryProvider } from './parcels'
 
 export type BaseLayerId = 'satellite' | 'topo'
-export type OverlayId = 'ownership' | 'trails' | 'labels'
+export type OverlayId = 'ownership' | 'trails' | 'parcels' | 'labels'
 
 export interface OverlayState {
   enabled: boolean
@@ -23,6 +24,10 @@ export const OVERLAY_INFO: Record<OverlayId, { label: string; description?: stri
   trails: {
     label: 'Trails',
     description: 'From Waymarked Trails',
+  },
+  parcels: {
+    label: 'Parcels',
+    description: 'Utah and Arizona only. Click one for details.',
   },
   labels: {
     label: 'Labels',
@@ -65,6 +70,7 @@ export async function createOverlayProvider(id: OverlayId): Promise<ImageryProvi
       credit: 'Bureau of Land Management',
     })
   }
+  if (id === 'parcels') return new ParcelBoundaryProvider()
   if (id === 'labels') {
     return ArcGisMapServerImageryProvider.fromUrl(
       'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer',

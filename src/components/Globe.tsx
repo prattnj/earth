@@ -3,6 +3,7 @@ import {
   Ion,
   ImageryLayer,
   Math as CesiumMath,
+  ScreenSpaceEventType,
   Terrain,
   Viewer,
 } from 'cesium'
@@ -24,7 +25,7 @@ interface GlobeProps {
 }
 
 // Overlay stacking order (bottom to top)
-const OVERLAY_ORDER: OverlayId[] = ['ownership', 'trails', 'labels']
+const OVERLAY_ORDER: OverlayId[] = ['ownership', 'trails', 'parcels', 'labels']
 
 export default function Globe({ baseLayer, overlays, onReady }: GlobeProps) {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -55,6 +56,8 @@ export default function Globe({ baseLayer, overlays, onReady }: GlobeProps) {
     })
 
     viewer.scene.globe.enableLighting = false
+    // By default, double-clicking an entity (e.g. a selected parcel) locks the camera to it
+    viewer.screenSpaceEventHandler.removeInputAction(ScreenSpaceEventType.LEFT_DOUBLE_CLICK)
 
     // Default view ~100 miles across (~90 km altitude), centered on the
     // user's location when available (fallback: north-central Utah).

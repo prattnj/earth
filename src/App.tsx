@@ -3,6 +3,7 @@ import { useCallback, useRef, useState } from 'react'
 import Globe from './components/Globe'
 import Hud from './components/Hud'
 import LayerPanel from './components/LayerPanel'
+import ParcelInspector from './components/ParcelInspector'
 import SearchBar, { type SearchResult } from './components/SearchBar'
 import { ionToken } from './config'
 import type { CameraControls } from './lib/cameraControls'
@@ -17,6 +18,7 @@ export default function App() {
   const [overlays, setOverlays] = useState<Record<OverlayId, OverlayState>>({
     ownership: { enabled: false, opacity: 0.6 },
     trails: { enabled: false, opacity: 1 },
+    parcels: { enabled: false, opacity: 1 },
     labels: { enabled: true, opacity: 1 },
   })
 
@@ -101,6 +103,7 @@ export default function App() {
             onResetTilt={controls.resetTilt}
           />
         )}
+        {viewer && overlays.parcels.enabled && <ParcelInspector viewer={viewer} />}
       </main>
     </div>
   )
