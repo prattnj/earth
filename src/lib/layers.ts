@@ -2,6 +2,7 @@ import {
   ArcGisMapServerImageryProvider,
   ImageryProvider,
   IonImageryProvider,
+  Rectangle,
   UrlTemplateImageryProvider,
 } from 'cesium'
 import { ionToken } from '../config'
@@ -56,8 +57,13 @@ export const OWNERSHIP_SERVICE_URL =
 
 export async function createOverlayProvider(id: OverlayId): Promise<ImageryProvider> {
   if (id === 'ownership') {
-    return ArcGisMapServerImageryProvider.fromUrl(OWNERSHIP_SERVICE_URL, {
-      enablePickFeatures: false,
+    // The service advertises levels 0-23 but only has tiles through 14, and
+    // ArcGisMapServerImageryProvider ignores maximumLevel for tiled services.
+    return new UrlTemplateImageryProvider({
+      url: `${OWNERSHIP_SERVICE_URL}/tile/{z}/{y}/{x}`,
+      maximumLevel: 14,
+      rectangle: Rectangle.fromDegrees(-173.29, 12.69, -67.76, 78.83),
+      credit: 'Bureau of Land Management',
     })
   }
   if (id === 'labels') {
