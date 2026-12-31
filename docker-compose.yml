@@ -1,0 +1,10 @@
+services:
+  earth:
+    build: .
+    container_name: earth
+    restart: unless-stopped
+    environment:
+      PORT_EARTH: ${PORT_EARTH:-8080}
+      CESIUM_ION_TOKEN: ${CESIUM_ION_TOKEN:-}
+    ports:
+      - '${PORT_EARTH:-8080}:${PORT_EARTH:-8080}'
