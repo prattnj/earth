@@ -48,21 +48,21 @@ export default function OwnershipLegend() {
   }, [])
 
   if (error) {
-    return <p className="mt-2 text-[11px] text-zinc-500">Legend unavailable.</p>
+    return <p className="mt-2">Legend unavailable.</p>
   }
   if (entries.length === 0) {
-    return <p className="mt-2 text-[11px] text-zinc-500">Loading legend…</p>
+    return <p className="mt-2">Loading legend…</p>
   }
   return (
-    <ul className="mt-2 grid grid-cols-1 gap-1">
+    <ul className="mt-2 space-y-1">
       {entries.map((e) => (
         <li key={e.name} className="flex items-center gap-2">
           <img
             src={e.imageSrc}
             alt=""
-            className="size-4 shrink-0 rounded-sm border border-zinc-600"
+            className="h-3 w-4 shrink-0 border border-black object-cover"
           />
-          <span className="text-[11px] leading-tight text-zinc-300">{e.name}</span>
+          <span className="leading-tight text-ink">{e.name}</span>
         </li>
       ))}
     </ul>

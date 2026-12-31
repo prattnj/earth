@@ -21,80 +21,64 @@ export default function LayerPanel({
   onOverlayChange,
 }: LayerPanelProps) {
   return (
-    <div className="flex flex-col gap-5">
-      <section>
-        <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
-          Base Map
-        </h2>
-        <div className="flex gap-2">
-          {(Object.keys(BASE_LAYER_INFO) as BaseLayerId[]).map((id) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => onBaseLayerChange(id)}
-              className={`flex-1 rounded-lg border px-3 py-2 text-sm transition-colors ${
-                baseLayer === id
-                  ? 'border-emerald-500 bg-emerald-500/15 text-emerald-300'
-                  : 'border-zinc-700 bg-zinc-800/60 text-zinc-300 hover:bg-zinc-700/60'
-              }`}
-            >
-              {BASE_LAYER_INFO[id].label}
-            </button>
-          ))}
-        </div>
-      </section>
+    <div>
+      <fieldset className="border-t border-line px-3 py-2.5">
+        <legend className="float-left mb-1 w-full font-semibold">Base map</legend>
+        {(Object.keys(BASE_LAYER_INFO) as BaseLayerId[]).map((id) => (
+          <label key={id} className="clear-both flex cursor-pointer items-center gap-2 py-1">
+            <input
+              type="radio"
+              name="base-map"
+              checked={baseLayer === id}
+              onChange={() => onBaseLayerChange(id)}
+            />
+            {BASE_LAYER_INFO[id].label}
+          </label>
+        ))}
+      </fieldset>
 
-      <section>
-        <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
-          Overlays
-        </h2>
-        <div className="flex flex-col gap-3">
-          {(Object.keys(OVERLAY_INFO) as OverlayId[]).map((id) => {
-            const state = overlays[id]
-            return (
-              <div
-                key={id}
-                className="rounded-lg border border-zinc-700 bg-zinc-800/60 p-3"
-              >
-                <label className="flex cursor-pointer items-center justify-between gap-2">
-                  <span className="text-sm text-zinc-200">{OVERLAY_INFO[id].label}</span>
-                  <input
-                    type="checkbox"
-                    checked={state.enabled}
-                    onChange={(e) =>
-                      onOverlayChange(id, { ...state, enabled: e.target.checked })
-                    }
-                    className="size-4 accent-emerald-500"
-                  />
-                </label>
-                <p className="mt-1 text-[11px] leading-snug text-zinc-500">
-                  {OVERLAY_INFO[id].description}
-                </p>
-                {state.enabled && (
-                  <div className="mt-2 flex items-center gap-2">
-                    <span className="text-[11px] text-zinc-500">Opacity</span>
+      <fieldset className="border-t border-line px-3 py-2.5">
+        <legend className="float-left mb-1 w-full font-semibold">Layers</legend>
+        {(Object.keys(OVERLAY_INFO) as OverlayId[]).map((id) => {
+          const state = overlays[id]
+          const { label, description } = OVERLAY_INFO[id]
+          return (
+            <div key={id} className="clear-both">
+              <label className="flex cursor-pointer items-center gap-2 py-1">
+                <input
+                  type="checkbox"
+                  checked={state.enabled}
+                  onChange={(e) => onOverlayChange(id, { ...state, enabled: e.target.checked })}
+                />
+                {label}
+              </label>
+              {state.enabled && (
+                <div className="mb-2 ml-[21px] text-xs text-dim">
+                  {description && <p className="mb-1">{description}</p>}
+                  <div className="flex items-center gap-2">
                     <input
                       type="range"
+                      aria-label={`${label} opacity`}
                       min={0.1}
                       max={1}
                       step={0.05}
                       value={state.opacity}
                       onChange={(e) =>
-                        onOverlayChange(id, {
-                          ...state,
-                          opacity: parseFloat(e.target.value),
-                        })
+                        onOverlayChange(id, { ...state, opacity: parseFloat(e.target.value) })
                       }
-                      className="w-full accent-emerald-500"
+                      className="h-4 min-w-0 flex-1"
                     />
+                    <span className="w-8 text-right tabular-nums">
+                      {Math.round(state.opacity * 100)}%
+                    </span>
                   </div>
-                )}
-                {state.enabled && id === 'ownership' && <OwnershipLegend />}
-              </div>
-            )
-          })}
-        </div>
-      </section>
+                  {id === 'ownership' && <OwnershipLegend />}
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </fieldset>
     </div>
   )
 }

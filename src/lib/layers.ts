@@ -15,18 +15,17 @@ export interface OverlayState {
   opacity: number
 }
 
-export const OVERLAY_INFO: Record<OverlayId, { label: string; description: string }> = {
+export const OVERLAY_INFO: Record<OverlayId, { label: string; description?: string }> = {
   ownership: {
-    label: 'Land Ownership',
-    description: 'BLM Surface Management Agency (US federal/state/private)',
+    label: 'Land ownership',
+    description: 'From the BLM. Uncolored land is mostly private.',
   },
   trails: {
     label: 'Trails',
-    description: 'Hiking routes from OpenStreetMap (Waymarked Trails)',
+    description: 'From Waymarked Trails',
   },
   labels: {
-    label: 'Map Labels',
-    description: 'Place names, roads, and borders',
+    label: 'Labels',
   },
 }
 

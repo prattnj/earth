@@ -45,56 +45,52 @@ export default function App() {
   }, [])
 
   return (
-    <div className="flex h-full w-full bg-zinc-950 text-zinc-100">
-      {/* Left pane */}
-      <aside
-        className={`relative z-10 flex h-full flex-col border-r border-zinc-800 bg-zinc-900/95 backdrop-blur transition-all duration-200 ${
-          panelOpen ? 'w-72' : 'w-0'
-        }`}
-      >
-        {panelOpen && (
-          <div className="flex h-full flex-col gap-4 overflow-y-auto p-4">
-            <header>
-              <h1 className="text-lg font-bold tracking-tight text-emerald-400">
-                🌍 Earth
-              </h1>
-              <p className="text-[11px] text-zinc-500">
-                Personal Google Earth + onX
-              </p>
-            </header>
+    <div className="flex h-full w-full text-[13px] text-ink">
+      {panelOpen && (
+        <aside className="z-10 flex h-full w-64 shrink-0 flex-col overflow-y-auto border-r border-black bg-panel">
+          <header className="flex items-center justify-between py-2 pl-3 pr-2">
+            <h1 className="text-[15px] font-semibold">Earth</h1>
+            <button
+              type="button"
+              onClick={() => setPanelOpen(false)}
+              className="cursor-pointer px-1 text-xs text-dim hover:text-ink"
+            >
+              Hide
+            </button>
+          </header>
+          <div className="px-3 pb-3">
             <SearchBar onSelect={handleSearchSelect} />
-            <LayerPanel
-              baseLayer={baseLayer}
-              onBaseLayerChange={setBaseLayer}
-              overlays={overlays}
-              onOverlayChange={handleOverlayChange}
-            />
-            {!ionToken && (
-              <p className="mt-auto rounded-lg border border-amber-700/50 bg-amber-900/20 p-2 text-[11px] leading-snug text-amber-400">
-                No Cesium Ion token set — using fallback imagery without 3D
-                terrain. Set CESIUM_ION_TOKEN to enable world terrain.
-              </p>
-            )}
           </div>
-        )}
-        {/* Collapse toggle */}
-        <button
-          type="button"
-          onClick={() => setPanelOpen((v) => !v)}
-          className="absolute -right-6 top-1/2 z-20 flex h-12 w-6 -translate-y-1/2 items-center justify-center rounded-r-md border border-l-0 border-zinc-700 bg-zinc-900 text-zinc-400 hover:text-zinc-100"
-          title={panelOpen ? 'Hide panel' : 'Show panel'}
-        >
-          {panelOpen ? '‹' : '›'}
-        </button>
-      </aside>
+          <LayerPanel
+            baseLayer={baseLayer}
+            onBaseLayerChange={setBaseLayer}
+            overlays={overlays}
+            onOverlayChange={handleOverlayChange}
+          />
+          {!ionToken && (
+            <p className="mt-auto border-t border-line px-3 py-2 text-xs text-dim">
+              3D terrain is off because CESIUM_ION_TOKEN isn’t set.
+            </p>
+          )}
+        </aside>
+      )}
 
       {/* Globe */}
-      <main className="relative h-full flex-1">
+      <main className="relative h-full min-w-0 flex-1">
         <Globe
           baseLayer={baseLayer}
           overlays={overlays}
           onReady={handleViewerReady}
         />
+        {!panelOpen && (
+          <button
+            type="button"
+            onClick={() => setPanelOpen(true)}
+            className="absolute left-3 top-3 z-10 cursor-pointer rounded-xs border border-black bg-panel px-2.5 py-1.5 hover:bg-raised"
+          >
+            Layers
+          </button>
+        )}
         {viewer && <Hud viewer={viewer} />}
       </main>
     </div>

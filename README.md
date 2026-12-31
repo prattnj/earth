@@ -10,9 +10,9 @@ Pan / zoom / tilt around a 3D world with toggleable layers.
 - **3D globe** with world terrain (Cesium World Terrain via Cesium Ion)
 - **Base maps**: Satellite (Cesium Ion world imagery, Esri fallback) and Topographic (Esri World Topo Map)
 - **Overlays** (toggle + opacity):
-  - **Land Ownership** - BLM Surface Management Agency (US federal / state / private), with a color key
+  - **Land ownership** - BLM Surface Management Agency (US federal / state / private), with a color key
   - **Trails** - hiking routes from OpenStreetMap (Waymarked Trails)
-  - **Map Labels** - place names and borders (Esri), on by default
+  - **Labels** - place names and borders (Esri), on by default
 - **Place search** via Nominatim (OpenStreetMap geocoder)
 - **Compass** (top right) - shows north; click to reset to north-up
 - **Elevation readout** (bottom right) - terrain elevation under the cursor (needs an Ion token)

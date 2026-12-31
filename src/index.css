@@ -1,6 +1,27 @@
 @import 'tailwindcss';
 @import 'cesium/Build/Cesium/Widgets/widgets.css';
 
+@theme {
+  --color-panel: #2a2a28;
+  --color-raised: #383835;
+  --color-line: #4a4a46;
+  --color-ink: #e8e6e1;
+  --color-dim: #a9a79f;
+  --color-accent: #8ab4d6;
+}
+
+:root {
+  color-scheme: dark;
+  accent-color: var(--color-accent);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+}
+
 html,
 body,
 #root {

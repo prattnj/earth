@@ -82,19 +82,20 @@ export default function SearchBar({ onSelect }: SearchBarProps) {
         value={query}
         onChange={(e) => handleQueryChange(e.target.value)}
         onFocus={() => results.length > 0 && setOpen(true)}
-        placeholder="Search places…"
-        className="w-full rounded-lg border border-zinc-700 bg-zinc-800/90 px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none focus:border-emerald-500"
+        placeholder="Find a place"
+        aria-label="Find a place"
+        className="w-full rounded-xs border border-line bg-[#1d1d1b] py-1.5 pl-2 pr-8 placeholder-dim outline-none focus:border-accent"
       />
       {loading && (
-        <div className="absolute right-3 top-2.5 size-4 animate-spin rounded-full border-2 border-zinc-600 border-t-emerald-400" />
+        <div className="absolute right-2.5 top-2.5 size-3 animate-spin rounded-full border border-dim border-t-transparent" />
       )}
       {open && results.length > 0 && (
-        <ul className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-lg border border-zinc-700 bg-zinc-900 shadow-xl">
+        <ul className="absolute z-20 -mt-px max-h-72 w-full divide-y divide-line overflow-auto border border-line bg-[#1d1d1b] shadow-md">
           {results.map((r, i) => (
             <li key={i}>
               <button
                 type="button"
-                className="block w-full px-3 py-2 text-left text-xs text-zinc-200 hover:bg-zinc-700"
+                className="block w-full cursor-pointer px-2 py-1.5 text-left text-xs hover:bg-raised"
                 onClick={() => {
                   onSelect(r)
                   setOpen(false)
