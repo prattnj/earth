@@ -5,11 +5,13 @@ import Hud from './components/Hud'
 import LayerPanel from './components/LayerPanel'
 import SearchBar, { type SearchResult } from './components/SearchBar'
 import { ionToken } from './config'
+import type { CameraControls } from './lib/cameraControls'
 import type { BaseLayerId, OverlayId, OverlayState } from './lib/layers'
 
 export default function App() {
   const viewerRef = useRef<Viewer | null>(null)
   const [viewer, setViewer] = useState<Viewer | null>(null)
+  const [controls, setControls] = useState<CameraControls | null>(null)
   const [panelOpen, setPanelOpen] = useState(true)
   const [baseLayer, setBaseLayer] = useState<BaseLayerId>('satellite')
   const [overlays, setOverlays] = useState<Record<OverlayId, OverlayState>>({
@@ -18,9 +20,10 @@ export default function App() {
     labels: { enabled: true, opacity: 1 },
   })
 
-  const handleViewerReady = useCallback((viewer: Viewer) => {
+  const handleViewerReady = useCallback((viewer: Viewer, controls: CameraControls) => {
     viewerRef.current = viewer
     setViewer(viewer)
+    setControls(controls)
   }, [])
 
   const handleOverlayChange = useCallback((id: OverlayId, state: OverlayState) => {
@@ -91,7 +94,13 @@ export default function App() {
             Layers
           </button>
         )}
-        {viewer && <Hud viewer={viewer} />}
+        {viewer && controls && (
+          <Hud
+            viewer={viewer}
+            onResetNorth={controls.resetNorth}
+            onResetTilt={controls.resetTilt}
+          />
+        )}
       </main>
     </div>
   )

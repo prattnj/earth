@@ -20,13 +20,25 @@ Pan / zoom / tilt around a 3D world with toggleable layers.
 
 ## Controls
 
-| Action | Input |
-|---|---|
-| Pan | Left-drag |
-| Zoom | Mouse wheel / pinch |
-| Rotate + tilt around the point under the cursor | Shift+left-drag, Ctrl+left-drag, right-drag, or middle-drag |
+The controls are based on [Google Earth's](https://support.google.com/earth/answer/148115). Zoomed out past
+500 km, dragging spins the globe freely like a ball, so north can end up in any direction.
 
-The horizon stays level, and the camera stays at least 80 m above the terrain.
+| Action | Mouse / touch | Keyboard |
+|---|---|---|
+| Pan | Left-drag (flick to glide) | Arrow keys |
+| Zoom | Mouse wheel, pinch, or double-click to zoom in | `+` / `-`, Page Up / Page Down |
+| Tilt | Shift+drag or middle-drag: up tilts toward the horizon, down returns to top-down. Shift+wheel, or two fingers up/down | Shift+Up / Down |
+| Rotate | Shift+drag or middle-drag sideways, or twist two fingers | Shift+Left / Right |
+| Zoom with automatic tilt | Right-drag: down zooms in, up zooms out | |
+| Look around from where you are | Ctrl+drag | |
+| North up | Click the compass | `n` |
+| Top-down | Click the tilt button under the compass | `u` |
+| North up and top-down | | `r` |
+| Stop moving | Click | Space |
+
+Hold Alt with the keyboard controls to move more slowly. Rotating and tilting pivot around the point
+under the cursor, or the middle of the view when zoomed out to the globe. The horizon stays level, and
+the camera stays at least 80 m above the terrain.
 
 ## Stack
 

@@ -1,15 +1,14 @@
 import {
-  CameraEventType,
   Cartesian3,
   Ion,
   ImageryLayer,
-  KeyboardEventModifier,
   Math as CesiumMath,
   Terrain,
   Viewer,
 } from 'cesium'
 import { useEffect, useRef } from 'react'
 import { ionToken } from '../config'
+import { createCameraControls, type CameraControls } from '../lib/cameraControls'
 import {
   createBaseProvider,
   createOverlayProvider,
@@ -21,7 +20,7 @@ import {
 interface GlobeProps {
   baseLayer: BaseLayerId
   overlays: Record<OverlayId, OverlayState>
-  onReady: (viewer: Viewer) => void
+  onReady: (viewer: Viewer, controls: CameraControls) => void
 }
 
 // Overlay stacking order (bottom to top)
@@ -56,46 +55,6 @@ export default function Globe({ baseLayer, overlays, onReady }: GlobeProps) {
     })
 
     viewer.scene.globe.enableLighting = false
-    viewer.scene.screenSpaceCameraController.enableCollisionDetection = true
-
-
-    // Google Earth-style controls:
-    //   left drag = pan, wheel = zoom,
-    //   shift/ctrl + left drag (or right/middle drag) = orbit (rotate + tilt)
-    //   around the point under the cursor
-    const controller = viewer.scene.screenSpaceCameraController
-    controller.zoomEventTypes = [CameraEventType.WHEEL, CameraEventType.PINCH]
-    controller.minimumZoomDistance = 80
-    controller.tiltEventTypes = [
-      CameraEventType.RIGHT_DRAG,
-      CameraEventType.MIDDLE_DRAG,
-      CameraEventType.PINCH,
-      { eventType: CameraEventType.LEFT_DRAG, modifier: KeyboardEventModifier.SHIFT },
-      { eventType: CameraEventType.LEFT_DRAG, modifier: KeyboardEventModifier.CTRL },
-    ]
-
-    // Keep the ground at the bottom: allow yaw (heading) and pitch only,
-    // cancel any camera roll the orbit interaction introduces. Also keep the
-    // camera a minimum height above the terrain so tilting toward the ground
-    // stops instead of clipping through it (Google Earth behavior).
-    const MIN_HEIGHT_ABOVE_TERRAIN = 80
-    viewer.scene.preUpdate.addEventListener(() => {
-      const camera = viewer.camera
-      if (Math.abs(camera.roll) > 1e-6) {
-        camera.setView({
-          orientation: { heading: camera.heading, pitch: camera.pitch, roll: 0 },
-        })
-      }
-      const carto = camera.positionCartographic
-      const terrainHeight = viewer.scene.globe.getHeight(carto) ?? 0
-      const minHeight = terrainHeight + MIN_HEIGHT_ABOVE_TERRAIN
-      if (carto.height < minHeight) {
-        camera.setView({
-          destination: Cartesian3.fromRadians(carto.longitude, carto.latitude, minHeight),
-          orientation: { heading: camera.heading, pitch: camera.pitch, roll: 0 },
-        })
-      }
-    })
 
     // Default view ~100 miles across (~90 km altitude), centered on the
     // user's location when available (fallback: north-central Utah).
@@ -121,13 +80,15 @@ export default function Globe({ baseLayer, overlays, onReady }: GlobeProps) {
       { timeout: 5000 },
     )
 
+    const controls = createCameraControls(viewer)
     viewerRef.current = viewer
-    onReady(viewer)
+    onReady(viewer, controls)
 
     return () => {
       viewerRef.current = null
       baseLayerRef.current = null
       overlayLayersRef.current = {}
+      controls.destroy()
       viewer.destroy()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
