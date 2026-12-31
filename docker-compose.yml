@@ -8,3 +8,4 @@ services:
       CESIUM_ION_TOKEN: ${CESIUM_ION_TOKEN:-}
     ports:
       - '${PORT_EARTH:-8080}:${PORT_EARTH:-8080}'
+    network_mode: bridge
