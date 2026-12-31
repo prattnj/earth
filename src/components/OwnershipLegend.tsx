@@ -24,19 +24,20 @@ export default function OwnershipLegend() {
       .then((res) => res.json())
       .then((data: { layers: LegendLayer[] }) => {
         if (cancelled) return
-        const seen = new Set<string>()
-        const result: LegendEntry[] = []
+        // Each category is listed twice: first a label layer with a blank
+        // swatch, then the feature layer with the real color. Keep the last.
+        const byName = new Map<string, LegendEntry>()
         for (const layer of data.layers) {
           const item = layer.legend?.[0]
-          if (!item?.imageData || seen.has(layer.layerName)) continue
-          // Skip the parent group layer (duplicates the first child swatch)
+          if (!item?.imageData) continue
+          // Skip the parent group layer
           if (layer.layerName === 'Surface Management Agency') continue
-          seen.add(layer.layerName)
-          result.push({
+          byName.set(layer.layerName, {
             name: layer.layerName,
             imageSrc: `data:${item.contentType};base64,${item.imageData}`,
           })
         }
+        const result = [...byName.values()]
         cache = result
         setEntries(result)
       })
